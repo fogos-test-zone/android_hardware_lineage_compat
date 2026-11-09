@@ -3,20 +3,23 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include <cstdint>
 #include <functional>
 #include <optional>
 
-#include <gui/BufferItem.h>
-#include <ui/Fence.h>
-#include <ui/GraphicBuffer.h>
-#include <utils/Errors.h>
-#include <utils/Timers.h>
+namespace android {
 
-using android::BufferItem;
-using android::Fence;
-using android::GraphicBuffer;
-using android::sp;
-using android::status_t;
+class BufferItem;
+class Fence;
+class GraphicBuffer;
+
+template <typename T>
+class sp {
+    T* m_ptr;
+};
+
+using status_t = int32_t;
+using nsecs_t = int64_t;
 
 using BufferFreedCallback = std::function<void(const sp<GraphicBuffer>&)>;
 
@@ -48,3 +51,5 @@ _ZN7android18BufferItemConsumer13releaseBufferERKNS_10BufferItemERKNS_2spINS_5Fe
     return _ZN7android18BufferItemConsumer13releaseBufferERKNS_10BufferItemERKNS_2spINS_5FenceEEENSt3__18optionalINS9_8functionIFvRKNS4_INS_13GraphicBufferEEEEEEEE(
             thisptr, item, releaseFence, std::nullopt);
 }
+
+} // namespace android

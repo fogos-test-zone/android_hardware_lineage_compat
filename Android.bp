@@ -320,7 +320,7 @@ cc_library_shared {
     name: "libgui_buffer_shim_vendor",
     srcs: ["libgui/BufferItemConsumer.cpp"],
     shared_libs: [
-        "libgui_vendor",
+        "libgui",
         "libutils",
     ],
     compile_multilib: "64",

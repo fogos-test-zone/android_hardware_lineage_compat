@@ -21,3 +21,9 @@ extern "C" void* _ZN7android7SurfaceC1ERKNS_2spINS_22IGraphicBufferProducerEEEb(
     return _ZN7android7SurfaceC1ERKNS_2spINS_22IGraphicBufferProducerEEEbRKNS1_INS_7IBinderEEE(
             thisptr, bufferProducer, controlledByApp, nullptr);
 }
+
+extern "C" void* _ZN7android7SurfaceC2ERKNS_2spINS_22IGraphicBufferProducerEEEb(
+        void* thisptr, const sp<IGraphicBufferProducer>& bufferProducer, bool controlledByApp) {
+    return _ZN7android7SurfaceC1ERKNS_2spINS_22IGraphicBufferProducerEEEb(
+            thisptr, bufferProducer, controlledByApp);
+}

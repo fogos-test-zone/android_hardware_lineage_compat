@@ -918,3 +918,9 @@ cc_library_shared {
     compile_multilib: "64",
     system_ext_specific: true,
 }
+
+python_binary_host {
+    name: "generate_qcril_db",
+    main: "generate_qcril_db.py",
+    srcs: ["generate_qcril_db.py"],
+}
